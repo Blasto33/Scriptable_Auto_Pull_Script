@@ -1,8 +1,6 @@
-// 1. Créer le widget
 const widget = new ListWidget();
 widget.setPadding(-64, 16, 16, 16);
 
-// Dégradé d'arrière-plan
 const gradient = new LinearGradient();
 gradient.locations = [0, 1];
 gradient.colors = [
@@ -11,7 +9,7 @@ gradient.colors = [
 ];
 widget.backgroundGradient = gradient;
 
-// 2. En-tête
+// Header
 const headerStack = widget.addStack();
 headerStack.centerAlignContent();
 
@@ -29,34 +27,31 @@ timeText.textColor = new Color("#FFFFFF", 0.7);
 
 widget.addSpacer(10);
 
-// 3. Contenu principal (monitoring)
 const mainText = widget.addText("Prêt pour la journée !");
 mainText.font = Font.boldSystemFont(18);
 mainText.textColor = Color.white();
 
-// Monitoring test
-const row = widget.addStack();
-row.centerAlignContent();
+const columns = widget.addStack();
+columns.topAlignContent();
 
-const icon = SFSymbol.named("flame.fill");
-const iconImg = row.addImage(icon.image);
-iconImg.imageSize = new Size(16, 16);
-iconImg.tintColor = new Color("#F97316");
+const cpu = columns.addStack();
+cpu.layoutVertically();
+cpu.addText("CPU").font = Font.boldSystemFont(12);
+cpu.addText("24%").font = Font.regularSystemFont(16);
 
-row.addSpacer(6);
+columns.addSpacer(); // Espace entre les colonnes
 
-const label = row.addText("Série :");
-label.font = Font.mediumSystemFont(14);
-label.textColor = Color.white();
+const ram = columns.addStack();
+ram.layoutVertically();
+ram.addText("RAM").font = Font.boldSystemFont(12);
+ram.addText("6.2 Go").font = Font.regularSystemFont(16);
 
-row.addSpacer(4);
+columns.addSpacer();
 
-// 4. Ajouter le second texte côte-à-côte
-const value = row.addText("12 jours");
-value.font = Font.boldSystemFont(14);
-value.textColor = new Color("#38BDF8");
-
-// End
+const disk = columns.addStack();
+disk.layoutVertically();
+disk.addText("Disk free").font = Font.boldSystemFont(12);
+disk.addText("52Go").font = Font.regularSystemFont(16);
 
 widget.addSpacer(4);
 
@@ -71,6 +66,6 @@ widget.url = "scriptable:///run/" + encodeURIComponent(Script.name());
 if (config.runsInWidget) {
   Script.setWidget(widget);
 } else {
-  await widget.presentSmall();
+  await widget.presentMedium();
 }
 Script.complete();
