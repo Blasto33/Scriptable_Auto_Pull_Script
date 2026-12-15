@@ -1,6 +1,6 @@
 // 1. Créer le widget
 const widget = new ListWidget();
-widget.setPadding(16, 16, 16, 16);
+widget.setPadding(-64, 16, 16, 16);
 
 // Dégradé d'arrière-plan
 const gradient = new LinearGradient();
@@ -29,10 +29,34 @@ timeText.textColor = new Color("#FFFFFF", 0.7);
 
 widget.addSpacer(10);
 
-// 3. Contenu principal
+// 3. Contenu principal (monitoring)
 const mainText = widget.addText("Prêt pour la journée !");
 mainText.font = Font.boldSystemFont(18);
 mainText.textColor = Color.white();
+
+// Monitoring test
+const row = widget.addStack();
+row.centerAlignContent();
+
+const icon = SFSymbol.named("flame.fill");
+const iconImg = row.addImage(icon.image);
+iconImg.imageSize = new Size(16, 16);
+iconImg.tintColor = new Color("#F97316");
+
+row.addSpacer(6);
+
+const label = row.addText("Série :");
+label.font = Font.mediumSystemFont(14);
+label.textColor = Color.white();
+
+row.addSpacer(4);
+
+// 4. Ajouter le second texte côte-à-côte
+const value = row.addText("12 jours");
+value.font = Font.boldSystemFont(14);
+value.textColor = new Color("#38BDF8");
+
+// End
 
 widget.addSpacer(4);
 
