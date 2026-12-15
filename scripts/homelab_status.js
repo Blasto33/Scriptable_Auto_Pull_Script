@@ -36,7 +36,7 @@ columns.topAlignContent();
 
 const cpu = columns.addStack();
 cpu.layoutVertically();
-cpu.Color = Color.white();
+cpu.textColor = Color.white();
 cpu.addText("CPU").font = Font.boldSystemFont(12);
 cpu.addText("24%").font = Font.regularSystemFont(16);
 
