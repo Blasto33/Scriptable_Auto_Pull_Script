@@ -36,9 +36,12 @@ columns.topAlignContent();
 
 const cpu = columns.addStack();
 cpu.layoutVertically();
-cpu.textColor = Color.white();
-cpu.addText("CPU").font = Font.boldSystemFont(12);
-cpu.addText("24%").font = Font.regularSystemFont(16);
+cpuTitle = cpu.addText("CPU")
+cpuTitle.font = Font.boldSystemFont(12);
+cpuTitle.textColor = new Color("#FFFFFF");
+cpuValue = cpu.addText("24%");
+cpuValue.font = Font.regularSystemFont(16);
+cpuValue.textColor = newColor("#FFFFFF");
 
 columns.addSpacer(); // Espace entre les colonnes
 
