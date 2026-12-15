@@ -15,7 +15,7 @@ widget.backgroundGradient = gradient;
 const headerStack = widget.addStack();
 headerStack.centerAlignContent();
 
-const titleText = headerStack.addText("MON WIDGET");
+const titleText = headerStack.addText("HOMELAB STATUS");
 titleText.font = Font.boldSystemFont(11);
 titleText.textColor = new Color("#8ECAE6");
 
