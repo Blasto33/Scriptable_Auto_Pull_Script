@@ -36,6 +36,7 @@ columns.topAlignContent();
 
 const cpu = columns.addStack();
 cpu.layoutVertically();
+cpu.Color = Color.white();
 cpu.addText("CPU").font = Font.boldSystemFont(12);
 cpu.addText("24%").font = Font.regularSystemFont(16);
 
@@ -55,14 +56,8 @@ disk.addText("52Go").font = Font.regularSystemFont(16);
 
 widget.addSpacer(4);
 
-const subText = widget.addText("Appuyez pour ouvrir Scriptable");
-subText.font = Font.regularSystemFont(12);
-subText.textColor = new Color("#FFFFFF", 0.75);
-
-// Ouvrir l'app (ou une URL) au clic sur le widget
 widget.url = "scriptable:///run/" + encodeURIComponent(Script.name());
 
-// 4. Affichage (aperçu dans l'app + rendu widget)
 if (config.runsInWidget) {
   Script.setWidget(widget);
 } else {
