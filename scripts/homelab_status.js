@@ -41,9 +41,9 @@ cpuTitle.font = Font.boldSystemFont(12);
 cpuTitle.textColor = new Color("#FFFFFF");
 cpuValue = cpu.addText("24%");
 cpuValue.font = Font.regularSystemFont(16);
-cpuValue.textColor = newColor("#FFFFFF");
+cpuValue.textColor = new Color("#FFFFFF");
 
-columns.addSpacer(); // Espace entre les colonnes
+columns.addSpacer();
 
 const ram = columns.addStack();
 ram.layoutVertically();
